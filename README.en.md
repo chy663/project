@@ -46,6 +46,24 @@ java -jar target/hotel-booking-0.0.1-SNAPSHOT.jar --spring.config.location=file:
 
 Wait for the application to start. Hibernate creates the tables from the [current entities](backend/src/main/java/com/Stephen/hotel_booking/entity). Skip the old SQL dumps. They contain table resets and predate the nightly inventory model.
 
+### Using the default configuration from an IDE
+
+The demo above uses its own settings. For a regular IDE or JAR launch with the default `hotel_db` database, the backend reads `HOTEL_DB_PASSWORD` and `HOTEL_DOUBAO_API_KEY` from the environment or from a local file in your home directory.
+
+| Platform | Private settings file |
+| --- | --- |
+| Windows | `%USERPROFILE%\.config\chy663-hotel-booking\secrets.properties` |
+| macOS / Linux | `~/.config/chy663-hotel-booking/secrets.properties` |
+
+Use the following keys in that file. Replace the sample values locally. Environment variables take precedence, so you can also supply both settings without creating a file.
+
+```properties
+HOTEL_DB_PASSWORD=YOUR_LOCAL_DB_PASSWORD
+HOTEL_DOUBAO_API_KEY=YOUR_DOUBAO_API_KEY
+```
+
+Keep the file outside the repository and outside `src/main/resources`. Restart the backend after changing the values. The separate `--spring.config.location` demo command above uses only the demo file.
+
 ## 3. Add a sample stay
 
 Schedule the walkthrough outside **14:00–14:59** server time to avoid the [inventory reset](#demo-limitations).

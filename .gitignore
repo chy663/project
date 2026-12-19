@@ -1,0 +1,6 @@
+# Private configuration belongs outside the repository.
+secrets.properties
+hotel-demo.properties
+application-local.properties
+.env
+.env.local
